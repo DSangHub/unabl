@@ -143,7 +143,28 @@ window.saveEvent=async()=>{
  }catch(e){output.textContent=e.code==='23505'?'That hashtag is already in use. Choose another.':e.message;}finally{button.disabled=false;}
 };
 $('event-invitation-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('event-invitation-link').value);$('event-publish-status').textContent='Invitation link copied. Paste it into your email or text message.';}catch{$('event-invitation-link').focus();$('event-invitation-link').select();$('event-publish-status').textContent='Select and copy your invitation link.';}});
-window.searchEvent=async()=>{const tag=$('searchHashtag').value.trim().replace(/^#/,'').toLowerCase();if(!tag)return;const {data,error}=await db.from('events').select('id,creator_id,title,hashtag,category,starts_at,venue').eq('hashtag',tag).eq('published',true).maybeSingle();if(error){$('event-status').textContent=error.message;return;}if(!data){selectedEvent=null;window.dispatchEvent(new Event('unabl-event-change'));$('creator-badge').textContent='No event selected';$('creator-trust-detail').textContent='Find a published event first.';$('event-status').textContent='No published event found with that hashtag.';return;}selectedEvent=data;window.dispatchEvent(new Event('unabl-event-change'));$('eventDate').textContent=new Date(data.starts_at).toLocaleString();$('eventLocation').textContent=data.venue;$('hostName').textContent='Event creator';$('eventHostNote').textContent='';$('eventTitle').textContent=data.title;$('displayHashtag').textContent='#'+data.hashtag;$('eventCategory').textContent=data.category;$('event-status').textContent=new Date(data.starts_at).toLocaleString()+' · '+data.venue;$('creator-badge').textContent='Direct gifts · confirm the host’s wallet';};
+let eventSearchRequest=0;
+window.searchEvent=async()=>{
+ const tag=$('searchHashtag').value.trim().replace(/^#/,'').toLowerCase(),output=$('event-search-status'),button=$('event-find');
+ const request=++eventSearchRequest;
+ window.stopCelebrationSamples?.();
+ selectedEvent=null;window.dispatchEvent(new Event('unabl-event-change'));
+ $('eventCard').style.display='none';
+ if(!/^[a-z0-9_]{3,60}$/.test(tag)){button.disabled=false;button.removeAttribute('aria-busy');output.textContent='Enter the host’s saved event hashtag (3–60 letters, numbers, or underscores).';return;}
+ button.disabled=true;button.setAttribute('aria-busy','true');output.textContent='Finding your event…';
+ try{
+ const {data,error}=await db.from('events').select('id,creator_id,title,hashtag,category,starts_at,venue').eq('hashtag',tag).eq('published',true).maybeSingle().abortSignal(AbortSignal.timeout(15000));
+ if(request!==eventSearchRequest)return;
+ if(error)throw error;
+ if(!data){output.textContent='No published event found with that hashtag. Ask your host to select Save hashtag and share the saved hashtag or invitation link.';return;}
+ selectedEvent=data;window.dispatchEvent(new Event('unabl-event-change'));
+ $('eventDate').textContent=new Date(data.starts_at).toLocaleString();$('eventLocation').textContent=data.venue;$('hostName').textContent='Event creator';$('eventHostNote').textContent='';$('eventTitle').textContent=data.title;$('displayHashtag').textContent='#'+data.hashtag;$('eventCategory').textContent=data.category;
+ $('event-status').textContent=new Date(data.starts_at).toLocaleString()+' · '+data.venue;$('creator-badge').textContent='Direct gifts · confirm the host’s wallet';
+ $('eventCard').style.display='';output.textContent='Event found. Your invitation and RSVP options are below.';
+ $('eventCard').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+ }catch(error){if(request===eventSearchRequest)output.textContent='Unable to find your event right now. Please check your connection and select Find again.';}
+ finally{if(request===eventSearchRequest){button.disabled=false;button.removeAttribute('aria-busy');}}
+};
 $('rsvp-save').addEventListener('click',async()=>{if(!user){$('event-status').textContent='Sign in to save your RSVP.';return;}if(!selectedEvent){$('event-status').textContent='Find a published event by hashtag first.';return;}const {error}=await db.from('event_responses').upsert({event_id:selectedEvent.id,user_id:user.id,attendance,message:$('guestMessage').value.trim()},{onConflict:'event_id,user_id'});$('event-status').textContent=error?error.message:'Your RSVP and message were saved. No payment has been collected.';});
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY')recovering=true;setTimeout(async()=>{await sync(session);if(recovering){setAccountMode('update');$('account').scrollIntoView({block:'start'});passwordInput.focus();}},0);});
 const {data,error}=await db.auth.getSession();if(error)status(error.message);else await sync(data.session);if(recovering)setAccountMode('update');

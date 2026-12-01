@@ -126,10 +126,11 @@
           <div class="flex items-center bg-white rounded-xl p-2 shadow-2xl max-w-lg mx-auto">
             <span class="text-amber-600 font-bold text-xl px-3">#</span>
             <input type="text" id="searchHashtag" placeholder="e.g. MayaAndRaj2026" class="w-full py-2 px-2 text-slate-800 focus:outline-none text-base font-semibold">
-            <button onclick="searchEvent()" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2.5 rounded-lg font-bold transition flex items-center gap-2">
+            <button id="event-find" type="button" onclick="searchEvent()" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2.5 rounded-lg font-bold transition flex items-center gap-2">
               <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="find_btn">Find</span>
             </button>
           </div>
+          <p id="event-search-status" role="status" aria-live="polite" class="text-white font-semibold"></p>
         </div>
       </div>
 
@@ -799,14 +800,13 @@
 
     }
 
-    // Search Event Demo
-    function searchEvent() { alert("Event connection is loading. Please try again shortly."); return;
-      const tag = document.getElementById('searchHashtag').value.trim();
-      if (tag) {
-        document.getElementById('displayHashtag').innerText = `#${tag.replace('#', '')}`;
-        document.getElementById('eventTitle').innerText = `${tag.replace('#', '')} Celebration`;
-      }
+    // Feedback stays beside Find even while the account connection loads.
+    function searchEvent() {
+      document.getElementById('event-search-status').textContent='Event connection is loading. Please try again shortly.';
     }
+    document.getElementById('searchHashtag').addEventListener('keydown',event=>{
+      if(event.key==='Enter'){event.preventDefault();window.searchEvent();}
+    });
 
     // Mock Checkout Action
     function processCheckout() {
