@@ -227,9 +227,9 @@
               <button onclick="setGiftAmount(500)" class="gift-btn py-2 border border-slate-200 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">$500</button>
             </div>
 
-            <div class="relative">
-              <span id="gift-currency-symbol" class="absolute left-3 top-2.5 text-slate-400 font-bold">$</span>
-              <input type="number" id="customGift" min="10" max="1000" value="100" oninput="calculateFees(this.value)" class="w-full pl-7 pr-4 py-2 border border-slate-200 rounded-xl text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none">
+            <div class="flex items-center gap-3 border border-slate-200 rounded-xl px-3">
+              <span id="gift-currency-symbol" class="shrink-0 text-slate-500 font-bold" aria-hidden="true">$</span>
+              <input type="number" id="customGift" min="10" max="1000" value="100" oninput="calculateFees(this.value)" step="0.01" inputmode="decimal" aria-label="Gift amount" class="w-full min-w-0 py-3 text-base font-bold bg-transparent focus:outline-none">
             </div>
 
             <!-- Transparency Fee Breakdown -->
@@ -782,9 +782,21 @@
     function setGiftAmount(val) {
       document.getElementById('customGift').value = val;
       calculateFees(val);
+      document.getElementById('customGift').dispatchEvent(new Event('change',{bubbles:true}));
     }
 
+    function updateGiftSelection(val) {
+      const amount=Number(val),valid=String(val).trim()!==''&&Number.isFinite(amount);
+      document.querySelectorAll('.gift-btn').forEach(button=>{
+        const preset=button.getAttribute('onclick')?.match(/setGiftAmount\((\d+)\)/);
+        const selected=preset?valid&&Number(preset[1])===amount:!valid||![50,100,250,500].includes(amount);
+        button.setAttribute('aria-pressed',String(selected));
+        button.classList.toggle('border-amber-500',selected);button.classList.toggle('bg-amber-50',selected);button.classList.toggle('text-amber-800',selected);
+        button.classList.toggle('border-slate-200',!selected);button.classList.toggle('text-slate-700',!selected);
+      });
+    }
     function calculateFees(val) {
+      updateGiftSelection(val);
       let amount = parseFloat(val);
       if (isNaN(amount) || amount < 10) amount = 10;
       if (amount > 1000) amount = 1000;

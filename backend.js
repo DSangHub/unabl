@@ -225,8 +225,9 @@ giftOptions.classList.replace('grid-cols-4','grid-cols-5');
 const otherGift=document.createElement('button');
 otherGift.type='button';otherGift.textContent='Other';otherGift.className=document.querySelector('.gift-btn').className;
 otherGift.setAttribute('aria-controls','customGift');
-otherGift.addEventListener('click',()=>{customGift.focus();customGift.select();});
+otherGift.addEventListener('click',()=>{customGift.value='';window.calculateFees('');customGift.focus();});
 giftOptions.append(otherGift);
+window.calculateFees(customGift.value);
 
 initKnownGift({});
 const getFund=initGuestRegistry({db,getEvent:()=>selectedEvent});
