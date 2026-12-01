@@ -52,9 +52,9 @@ export function initDirectGift({request,getEvent,getFund=()=>null}){
   if(contextVersion!==version||getEvent()?.id!==event.id)return;
   if(data.unabl_fee_cents!==175||data.fee_username!=='UnablPay'||data.fee_url!=='https://venmo.com/UnablPay')throw Error('Fee setup changed. Refresh and try again.');
   for(const [key,label] of [['venmo','Venmo'],['cash_app','Cash App']]){
-   const contact=data.contacts[key];if(!contact)continue;const choice=document.createElement('button');choice.type='button';choice.className='known-button mr-2';choice.textContent=label+' · $1.75 Unabl fee';choice.onclick=()=>showFee(key,label,contact,data);options.append(choice);
+   const contact=data.contacts[key];if(!contact)continue;const choice=document.createElement('button');choice.type='button';choice.className='known-button mr-2';choice.textContent='Continue to '+label+' · '+(key==='venmo'?'@':'$')+contact;choice.onclick=()=>showFee(key,label,contact,data);options.append(choice);
   }
-  status.textContent=options.childElementCount?'Choose your gift method. The $1.75 fee goes to @UnablPay; the gift goes separately to your host.':'The host has not enabled direct gifts yet. Ask them to save a wallet contact under My account → Manage invited guests.';
+  status.textContent=options.childElementCount?'Choose your gift method. The $1.75 fee goes to @UnablPay; the gift goes separately to your host.':'Ask your host to add a Venmo username or Cash App $Cashtag under My account → Manage invited guests and save their direct-gift contacts. Stripe can pay for your card only; it cannot send this cash gift.';
  }catch(e){if(contextVersion===version){status.textContent=e.message;feedback.scrollIntoView({block:'nearest'});}}finally{button.disabled=false;button.removeAttribute('aria-busy');}};
  code.addEventListener('input',clear);
  window.addEventListener('unabl-gift-fund-change',clear);

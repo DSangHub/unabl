@@ -1,3 +1,4 @@
+import {mountGuestServiceCheckout} from './guest-payment-options.js';
 import {mountHostHashtag} from './host-hashtag.js';
 import {mountHostRegistry,initGuestRegistry} from './cash-registry.js';
 import {groupHostEvents} from './event-archive.js';
@@ -201,6 +202,7 @@ async function paymentRequest(path,body,method='POST'){
 let giftRequest=null;
 const codeLabel=document.createElement('label');codeLabel.textContent='Gift access code from your host';codeLabel.className='block my-3 text-sm font-semibold';
 const codeInput=document.createElement('input');codeInput.id='gift-access-code';codeInput.type='text';codeInput.autocomplete='off';codeInput.maxLength=29;codeInput.placeholder='XXXX-XXXX-XXXX-XXXX-XXXX-XXXX';codeInput.style.cssText='display:block;width:100%;padding:10px;border:1px solid #94a3b8;border-radius:8px';codeLabel.append(codeInput);$('gift-checkout').before(codeLabel);
+mountGuestServiceCheckout(codeLabel,{getEvent:()=>selectedEvent,getSender:()=>user?.user_metadata?.display_name||''});
 const invitationTag=new URLSearchParams(location.search).get('event');
 if(invitationTag){window.stopCelebrationSamples?.();window.switchTab('guest');$('searchHashtag').value=invitationTag;await window.searchEvent();}
 
