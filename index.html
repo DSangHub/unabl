@@ -227,8 +227,8 @@
               <button onclick="setGiftAmount(500)" class="gift-btn py-2 border border-slate-200 rounded-lg text-sm font-bold text-slate-700 hover:bg-slate-50">$500</button>
             </div>
 
-            <div class="flex items-center gap-3 border border-slate-200 rounded-xl px-3">
-              <span id="gift-currency-symbol" class="shrink-0 text-slate-500 font-bold" aria-hidden="true">$</span>
+            <label id="gift-amount-label" for="customGift" class="block text-sm font-semibold text-slate-700">Gift amount (USD)</label>
+            <div class="border border-slate-200 rounded-xl px-3">
               <input type="number" id="customGift" min="10" max="1000" value="100" oninput="calculateFees(this.value)" step="0.01" inputmode="decimal" aria-label="Gift amount" class="w-full min-w-0 py-3 text-base font-bold bg-transparent focus:outline-none">
             </div>
 

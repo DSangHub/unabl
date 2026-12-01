@@ -15,8 +15,7 @@
   if(!allowed.includes(currency))return;
   window.unablCurrency=currency;select.value=currency;
   try{localStorage.setItem('unabl-currency',currency);}catch{}
-  const symbol=new Intl.NumberFormat('en-GB',{style:'currency',currency}).formatToParts(0).find(part=>part.type==='currency').value;
-  document.getElementById('gift-currency-symbol').textContent=symbol;
+  document.getElementById('gift-amount-label').textContent='Gift amount ('+currency+')';
   document.getElementById('gift-range-label').textContent=`3. Send Monetary Gift (${window.formatUnablMoney(10,0)} - ${window.formatUnablMoney(1000,0)})`;
   document.getElementById('handling-fee-label').textContent='Unabl processing surcharge:';
   document.querySelectorAll('.gift-btn[onclick]').forEach(button=>{const amount=Number(button.getAttribute('onclick').match(/\d+/)?.[0]);if(amount)button.textContent=window.formatUnablMoney(amount,0);});
