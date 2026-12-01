@@ -1,3 +1,4 @@
+import './sync-card-editor.js';
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {parse as js} from 'acorn';

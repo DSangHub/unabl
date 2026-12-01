@@ -6,7 +6,7 @@ export async function payForService(sku,button,status){
   const response=await fetch('/api/service-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sku,request_id:requestKeys.get(sku)})});
   const result=await response.json();if(!response.ok)throw Error(result.error||'Unable to open Stripe checkout.');
   const target=new URL(result.url);if(target.protocol!=='https:'||target.hostname!=='checkout.stripe.com')throw Error('Invalid Stripe checkout address.');
-  location.assign(target.href);
+  window.top.location.assign(target.href);
  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
 }
 // Event delegation also supports payment panels inside dialogs created later.
