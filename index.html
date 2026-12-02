@@ -340,53 +340,26 @@
           </div>
         </div>
 
-        <!-- Host Dashboard: Received Gifts & Thank You E-Cards -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-              <h2 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-gift text-amber-600 mr-2"></i>Received Gifts & RSVPs</h2>
-              <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-2.5 py-1 rounded-full">Total: $850.00</span>
-            </div>
-
-            <!-- List of Guest Contributions -->
-            <div class="space-y-3">
-              <!-- Item 1 -->
-              <div class="p-4 border border-slate-200 rounded-xl flex items-center justify-between bg-slate-50">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-slate-900 text-sm">Elena Rostova</span>
-                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Attending</span>
-                  </div>
-                  <p class="text-xs text-slate-500 italic">"Wishing you endless happiness together!"</p>
-                  <p class="text-[11px] text-amber-700 font-semibold">Gift Amount: $250.00</p>
-                </div>
-                <div>
-                  <button onclick="openAckModal('Elena Rostova')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 px-3 rounded-lg shadow-sm">
-                    Send Thank You E-Card
-                  </button>
-                </div>
-              </div>
-
-              <!-- Item 2 -->
-              <div class="p-4 border border-slate-200 rounded-xl flex items-center justify-between bg-slate-50">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-slate-900 text-sm">Carlos Mendez</span>
-                    <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Unabl to Attend</span>
-                  </div>
-                  <p class="text-xs text-slate-500 italic">"Sorry I can't make it! Enjoy your special day!"</p>
-                  <p class="text-[11px] text-amber-700 font-semibold">Gift Amount: $100.00</p>
-                </div>
-                <div>
-                  <span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
-                    <i class="fa-solid fa-check"></i> Thanked
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  <aside id="host-advertise" class="promotion-column lg:col-span-6" aria-labelledby="promotion-title">
+    <h2 id="promotion-title">Advertise your event</h2>
+    <p class="text-sm mt-3" style="color:#60451b">Let your friends and family know in your chosen location.</p>
+    <p class="font-extrabold text-xl mt-3" style="color:#4d350c">$29.95 <span class="text-sm font-normal">a week · 7 days</span></p>
+    <div class="promotion-template" aria-label="Special event promotion preview">
+      <strong id="promo-preview-name" class="promo-name">Your name</strong>
+      <span id="promo-preview-type" class="font-semibold text-lg">Your special event</span>
+      <time id="promo-preview-date" class="text-base">Your event date</time>
+    </div>
+    <form id="promotion-form">
+      <label>Name<input id="promo-name" required maxlength="60" placeholder="Person or family name" autocomplete="name"></label>
+      <label>Event type<select id="promo-type" required><option value="">Choose event type</option><option>Wedding</option><option>Birthday</option><option>Anniversary</option><option>Graduation</option><option>Baby shower</option><option>Celebration of life</option><option>Special celebration</option></select></label>
+      <label>Event date<input id="promo-date" type="date" required></label>
+      <label>Chosen location<input id="promo-location" required maxlength="120" placeholder="City or area, e.g. Fresno, CA"></label>
+      <p class="text-xs mt-2" style="color:#60451b">Only your name, event type, and date appear on the template.</p>
+      <button type="submit" class="w-full bg-amber-900 text-white font-bold rounded-lg p-3 mt-4">Save promotion draft · $29.95/week</button>
+      <p id="promotion-status" role="status" aria-live="polite" class="text-sm mt-3"></p>
+      <p class="text-xs mt-2" style="color:#60451b">Payment and local promotion publishing are coming soon. Saving a draft does not charge you or publish an ad.</p>
+    </form>
+  </aside>
       </div>
     </div>
 
@@ -509,26 +482,7 @@
     <a href="https://www.doordash.com/p/flower-delivery" target="_blank" rel="noopener noreferrer" class="block text-center bg-red-600 text-white rounded-xl px-4 py-3 font-bold mt-3">DoorDash · Flowers <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     <p class="text-xs text-slate-500 mt-4">Enter the recipient’s delivery address on your chosen service. Availability, prices, payment, and delivery are handled by that service.</p>
   </aside>
-  <aside class="promotion-column" aria-labelledby="promotion-title">
-    <h2 id="promotion-title">Promote your Special Event</h2>
-    <p class="text-sm mt-3" style="color:#60451b">Let your friends and family know in your chosen location.</p>
-    <p class="font-extrabold text-xl mt-3" style="color:#4d350c">$29.95 <span class="text-sm font-normal">a week · 7 days</span></p>
-    <div class="promotion-template" aria-label="Special event promotion preview">
-      <strong id="promo-preview-name" class="promo-name">Your name</strong>
-      <span id="promo-preview-type" class="font-semibold text-lg">Your special event</span>
-      <time id="promo-preview-date" class="text-base">Your event date</time>
-    </div>
-    <form id="promotion-form">
-      <label>Name<input id="promo-name" required maxlength="60" placeholder="Person or family name" autocomplete="name"></label>
-      <label>Event type<select id="promo-type" required><option value="">Choose event type</option><option>Wedding</option><option>Birthday</option><option>Anniversary</option><option>Graduation</option><option>Baby shower</option><option>Celebration of life</option><option>Special celebration</option></select></label>
-      <label>Event date<input id="promo-date" type="date" required></label>
-      <label>Chosen location<input id="promo-location" required maxlength="120" placeholder="City or area, e.g. Fresno, CA"></label>
-      <p class="text-xs mt-2" style="color:#60451b">Only your name, event type, and date appear on the template.</p>
-      <button type="submit" class="w-full bg-amber-900 text-white font-bold rounded-lg p-3 mt-4">Save promotion draft · $29.95/week</button>
-      <p id="promotion-status" role="status" aria-live="polite" class="text-sm mt-3"></p>
-      <p class="text-xs mt-2" style="color:#60451b">Payment and local promotion publishing are coming soon. Saving a draft does not charge you or publish an ad.</p>
-    </form>
-  </aside>
+
   </div></div>
 <section id="account" class="max-w-7xl mx-auto w-full p-4" style="scroll-margin-top:120px" aria-labelledby="account-title">
 <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 max-w-xl mx-auto shadow-sm">
@@ -544,7 +498,7 @@
 <label id="account-kind-field" hidden>Account type<select id="account-kind" class="block w-full border rounded-lg p-3 mt-1"><option value="user">User / guest</option><option value="creator">Event creator</option></select></label>
 <button id="account-submit" type="submit" class="bg-amber-700 text-white p-3 rounded-lg font-semibold">Sign in</button></form>
 <div id="account-signed-in" hidden class="mt-4"><span id="account-user"></span> <button id="account-signout" type="button" class="border p-2 rounded-lg">Sign out</button></div>
-<p id="account-status" role="status" aria-live="polite" class="mt-3 text-sm"></p><div id="creator-verification-panel" hidden style="display:none"><p id="verification-progress"></p><button id="request-verification" hidden type="button">Legacy verification</button></div><div id="my-events" class="mt-3"></div></div></section>
+<p id="account-status" role="status" aria-live="polite" class="mt-3 text-sm"></p><div id="creator-verification-panel" hidden style="display:none"><p id="verification-progress"></p><button id="request-verification" hidden type="button">Legacy verification</button></div><div id="my-events" data-host-only class="mt-3"></div></div></section>
 
   <!-- Host Thank You E-Card Modal -->
   <div id="ackModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
@@ -742,6 +696,7 @@
 
     // Switch Top Tabs
     function switchTab(tab) {
+      window.updateUnablRolePage?.(tab);
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('text-amber-600', 'bg-amber-50', 'shadow-sm');
@@ -858,6 +813,7 @@ function openEcard(gold){let html=new TextDecoder().decode(Uint8Array.from(atob(
 if(location.hash.startsWith('#card=')){let html=new TextDecoder().decode(Uint8Array.from(atob(ecardSource),c=>c.charCodeAt(0)));html=html.replace('const hash=location.hash;', 'const hash=window.parent.location.hash;');document.getElementById('ecardEditor').srcdoc=html;document.getElementById('ecardDialog').showModal();}
 </script>
 <script src="./currency.js"></script>
+<script src="./role-pages.js"></script>
 <script src="./welcome.js"></script>
 <script type="module" src="./backend.js"></script>
 <script type="module" src="./faq.js"></script>

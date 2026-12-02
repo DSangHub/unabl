@@ -1,7 +1,8 @@
 (()=>{
  const params=new URLSearchParams(location.search),hash=location.hash;
  // Shared cards and password recovery must remain directly usable.
- const direct=hash.startsWith('#card=')||hash.startsWith('#known-card=')||hash.includes('type=recovery')||params.get('type')==='recovery';
+ const hostPage=location.pathname.replace(/\/$/,'')==='/host';
+ const direct=hostPage||hash.startsWith('#card=')||hash.startsWith('#known-card=')||hash.includes('type=recovery')||params.get('type')==='recovery';
  window.unablChoosingRole=!direct;
  const style=document.createElement('style');style.textContent=`
  #unabl-welcome{width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #e5d6b5;border-radius:26px;padding:38px;background:#fffdf8;color:#34283d;box-shadow:0 28px 100px #28162b40;text-align:center}
@@ -16,6 +17,7 @@
  document.getElementById('tab-host').addEventListener('click',showHost);
  host.querySelector('[data-host-signup]').onclick=()=>{document.getElementById('header-signup').click();document.getElementById('account-kind').value='creator';requestAnimationFrame(()=>{document.getElementById('account').scrollIntoView({block:'start'});document.getElementById('account-email').focus({preventScroll:true});});};
  host.querySelector('[data-host-form]').onclick=e=>{e.preventDefault();document.getElementById('event-title-input').scrollIntoView({block:'center'});document.getElementById('event-title-input').focus({preventScroll:true});};
+ if(hostPage){window.unablEntryRole='host';showHost();}
  if(direct){document.documentElement.classList.remove('unabl-choosing');return;}
  const dialog=document.createElement('dialog');dialog.id='unabl-welcome';dialog.setAttribute('aria-labelledby','welcome-title');dialog.setAttribute('aria-describedby','welcome-description');dialog.innerHTML=`<div class="welcome-brand">UNABL · CELEBRATE & GIFT</div><h1 id="welcome-title">Every celebration<br>starts with a connection.</h1><p id="welcome-description">Are you joining someone’s special moment<br>or creating one of your own?</p><div class="welcome-choices"><button type="button" data-role="guest"><span class="welcome-icon" aria-hidden="true">✉</span><strong>Guest</strong><span>Find an event, send a card<br>and share a little joy.</span></button><button type="button" data-role="host"><span class="welcome-icon" aria-hidden="true">✦</span><strong>Host</strong><span>Follow the steps to create<br>and share your event.</span></button></div>`;
  const choose=role=>{window.unablEntryRole=role;window.unablChoosingRole=false;document.documentElement.classList.remove('unabl-choosing');dialog.close();if(role==='host')showHost();else{window.switchTab('guest');const title=document.querySelector('#content-guest h1');title.tabIndex=-1;document.getElementById('content-guest').scrollIntoView({block:'start',behavior:'instant'});title.focus({preventScroll:true});}};
