@@ -1,3 +1,4 @@
+import './gift-card-links.js';
 import './floating-help.js';
 import './direct-send.js';
 import './how-it-works.js';
